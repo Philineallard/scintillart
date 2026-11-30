@@ -384,6 +384,9 @@ export default function TheSparkPage({ embedded = false }: Props) {
             {hero.facts.map((fact) => (
               <li key={fact}>{fact}</li>
             ))}
+            {/* The starting price: the early-bird line until 6 December, then the regular one. */}
+            <li data-eb="on">{hero.price.earlyBird}</li>
+            <li data-eb="off">{hero.price.regular}</li>
           </ul>
           <div className={styles.heroActions}>
             <RegisterButton className={styles.button} tabIndex={tab}>

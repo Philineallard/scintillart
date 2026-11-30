@@ -145,3 +145,10 @@ html:has([data-brand-root]) ::selection {
   background: var(--accent);
   color: var(--on-accent);
 }
+
+/* Early-bird offer (until 6 December 2026): each early-bird element has a regular twin.
+   public/offer-init.js sets data-eb-ended on <html> once the offer is over. */
+html:not([data-eb-ended]) [data-eb='off'],
+html[data-eb-ended] [data-eb='on'] {
+  display: none !important;
+}
