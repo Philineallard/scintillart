@@ -4,7 +4,12 @@
 // external file (the CSP allows no inline scripts).
 // Must match EARLY_BIRD_UNTIL in src/content/thespark.ts (end of 6 December 2026, Lisbon time).
 ;(function () {
-  if (Date.now() >= Date.parse('2026-12-07T00:00:00Z')) {
+  var end = Date.parse('2026-12-07T00:00:00Z')
+  var stop = function () {
     document.documentElement.setAttribute('data-eb-ended', '')
   }
+  var left = end - Date.now()
+  if (left <= 0) stop()
+  // A page left open across midnight switches over too.
+  else if (left < 2147483647) setTimeout(stop, left)
 })()

@@ -4,9 +4,9 @@ import { RegisterButton } from './register'
 import styles from './EarlyBirdNotice.module.css'
 
 const KEY = 'scintillart-earlybird-closed'
-// Shows once the visitor has scrolled past the hero, or after 20 seconds, whichever comes first
-// (Igor, 30 November 2026; was two minutes). VITE_EB_DELAY overrides the 20 seconds for testing.
-const DELAY_MS = import.meta.env.VITE_EB_DELAY ? Number(import.meta.env.VITE_EB_DELAY) : 20_000
+// Shows 30 seconds after the page opens (Philine, 30 November 2026; was 20 seconds or on scrolling
+// past the hero). VITE_EB_DELAY overrides the 30 seconds for testing.
+const DELAY_MS = import.meta.env.VITE_EB_DELAY ? Number(import.meta.env.VITE_EB_DELAY) : 30_000
 
 /**
  * A quiet corner notice: early-bird prices for registrations by 6 December, with Register your
@@ -24,16 +24,16 @@ export function EarlyBirdNotice({ hidden }: { hidden: boolean }) {
     } catch {
       /* storage unavailable: just show it */
     }
-    const t = window.setTimeout(() => setShow(true), DELAY_MS)
-    // Or as soon as the hero has scrolled away.
-    const hero = document.querySelector('[aria-labelledby="thespark-title"]')
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting && e.boundingClientRect.top < 0) setShow(true)
-    })
-    if (hero) io.observe(hero)
+    const until = Date.parse(n.until)
+    // Never after the deadline, even on a page left open past midnight on 6 December.
+    const t = window.setTimeout(() => {
+      if (Date.now() < until) setShow(true)
+    }, DELAY_MS)
+    const end = until - Date.now()
+    const off = end < 2 ** 31 - 1 ? window.setTimeout(() => setShow(false), end) : undefined
     return () => {
       window.clearTimeout(t)
-      io.disconnect()
+      window.clearTimeout(off)
     }
   }, [n.until])
 
