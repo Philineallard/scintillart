@@ -31,7 +31,12 @@ export function PhoneRegisterBar() {
   const shown = heroGone && !closingShown
   return (
     <div className={styles.bar} data-shown={shown ? '' : undefined} aria-hidden={shown ? undefined : true}>
-      <p className={styles.price}>
+      {/* Early-bird starting price until 6 December, then the regular one (Igor, 30 November 2026). */}
+      <p className={styles.price} data-eb="on">
+        <span className={styles.amount}>{thespark.interest.fromPriceEarlyBird.amount}</span>{' '}
+        <span className={styles.basis}>{thespark.interest.fromPriceEarlyBird.basis}</span>
+      </p>
+      <p className={styles.price} data-eb="off">
         <span className={styles.amount}>{thespark.interest.fromPrice.amount}</span>{' '}
         <span className={styles.basis}>{thespark.interest.fromPrice.basis}</span>
       </p>

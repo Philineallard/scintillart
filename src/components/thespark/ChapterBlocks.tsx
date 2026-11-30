@@ -24,6 +24,11 @@ export function Facts({ facts }: { facts: readonly Fact[] }) {
           <dd className={styles.detail}>
             <Value value={f.detail} />
             {f.note ? <span className={styles.note}>{f.note}</span> : null}
+            {f.earlyBird ? (
+              <span className={styles.earlyLine} data-eb="on">
+                {f.earlyBird}
+              </span>
+            ) : null}
           </dd>
         </div>
       ))}
@@ -235,6 +240,9 @@ function BlockView({ block, tabIndex }: { block: Block; tabIndex?: number }) {
           <H3>{block.heading}</H3>
           {/* All five rooms side by side before the cards (Igor, 25 November 2026). */}
           <RoomTable rooms={block.items} tabIndex={tabIndex} />
+          <p className={styles.compareNote} data-eb="on">
+            {thespark.earlyBird.tableNote}
+          </p>
           <ul className={styles.rooms}>
             {block.items.map((room) => (
               <li key={room.id} id={`room-${room.id}`} className={styles.room}>
@@ -243,7 +251,22 @@ function BlockView({ block, tabIndex }: { block: Block; tabIndex?: number }) {
                 {room.photos && (
                   <Gallery label={`${room.name}: photos`} items={room.photos} folder="rooms" perView={1} tabIndex={tabIndex} />
                 )}
-                <p className={styles.roomPrice}>
+                {/* Until 6 December: the early-bird price leads, the regular one follows (Igor, 30 November 2026). */}
+                <p className={styles.roomPrice} data-eb="on">
+                  <span className={styles.earlyLabel}>{thespark.earlyBird.roomLine}</span>
+                  <span className={styles.priceMain}>
+                    {room.price.earlyBird} <span className={styles.priceBasis}>{room.price.basis}</span>
+                  </span>
+                  {room.price.perPersonEarlyBird && (
+                    <span className={styles.priceBasis}>
+                      {room.price.perPersonEarlyBird} {thespark.interest.compare.perPerson}
+                    </span>
+                  )}
+                  <span className={styles.priceBasis}>
+                    {room.price.regular} {thespark.earlyBird.regularFrom}
+                  </span>
+                </p>
+                <p className={styles.roomPrice} data-eb="off">
                   <span className={styles.priceMain}>
                     {room.price.regular} <span className={styles.priceBasis}>{room.price.basis}</span>
                   </span>
@@ -340,7 +363,18 @@ function RoomTable({ rooms, tabIndex }: { rooms: Room[]; tabIndex?: number }) {
             <td data-label={t.bathroom}>{room.compare.bathroom}</td>
             <td data-label={t.shuttle}>{room.compare.shuttle ? t.included : t.addOn}</td>
             <td data-label={t.price} className={styles.comparePrice}>
-              <span>
+              <span data-eb="on" className={styles.comparePriceStack}>
+                <span>
+                  <span className={styles.priceMain}>{room.price.earlyBird}</span>{' '}
+                  <span className={styles.priceBasis}>
+                    {room.price.perPersonEarlyBird ? `per room (${room.price.perPersonEarlyBird} ${t.perPerson})` : room.price.basis}
+                  </span>
+                </span>
+                <span className={styles.priceBasis}>
+                  {room.price.regular} {thespark.earlyBird.regularFrom}
+                </span>
+              </span>
+              <span data-eb="off">
                 <span className={styles.priceMain}>{room.price.regular}</span>{' '}
                 <span className={styles.priceBasis}>
                   {room.price.perPerson ? `per room (${room.price.perPerson} ${t.perPerson})` : room.price.basis}

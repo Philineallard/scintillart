@@ -19,6 +19,14 @@
 
 /** Marker for anything not yet confirmed. Rendered by <Tba />. */
 export const TBA = 'TBA' as const
+
+/**
+ * End of the early-bird offer: midnight at the end of 6 December 2026, Lisbon time (UTC in December).
+ * Everything marked data-eb on the page switches over at this moment, without a rebuild: see
+ * public/offer-init.js, which must carry the same date.
+ */
+export const EARLY_BIRD_UNTIL = '2026-12-07T00:00:00Z'
+
 export type Maybe<T> = T | typeof TBA
 
 export type Fact = {
@@ -26,6 +34,8 @@ export type Fact = {
   detail: Maybe<string>
   /** Short qualifier shown after the detail, e.g. "To be confirmed". */
   note?: string
+  /** Early-bird line under the detail, shown until EARLY_BIRD_UNTIL. */
+  earlyBird?: string
 }
 
 export type RoomId = 'shared' | 'private' | 'private-two' | 'deluxe' | 'deluxe-two'
@@ -37,7 +47,14 @@ export type Room = {
   bestFor: string
   details: string
   /** Euro prices exactly as on the listing: regular, then early bird. */
-  price: { regular: string; earlyBird: string; basis: string; /** Rooms for two: the price per person. */ perPerson?: string }
+  price: {
+    regular: string
+    earlyBird: string
+    basis: string
+    /** Rooms for two: the price per person, regular and early bird. */
+    perPerson?: string
+    perPersonEarlyBird?: string
+  }
   /** The comparison table above the cards (Igor, 25 November 2026). */
   compare: { guests: string; bed: string; bathroom: string; shuttle: boolean }
   /** Photos in public/thespark/rooms/ (<name>.webp 900w, <name>-sm.webp 540w, 4:5), shown as a gallery in the card. */
@@ -102,7 +119,7 @@ export const rooms: Room[] = [
     bestFor: 'Couples sharing a double bed',
     details: 'For two guests sharing a double bed (180 × 200 cm), with air conditioning and a bathroom outside the bedroom.',
     // €2,700 / €2,500 per person (Philine), shown per room like the deluxe couples room.
-    price: { regular: '€5,400', earlyBird: '€5,000', basis: 'per room, for two guests', perPerson: '€2,700' },
+    price: { regular: '€5,400', earlyBird: '€5,000', basis: 'per room, for two guests', perPerson: '€2,700', perPersonEarlyBird: '€2,500' },
     compare: { guests: 'Two guests, together', bed: 'Double bed', bathroom: 'Outside the bedroom', shuttle: false },
     // Starts on the 3rd photo (Philine's choice of thumbnail), so it differs from the private room.
     photos: [
@@ -131,7 +148,7 @@ export const rooms: Room[] = [
     details:
       'For two guests: king-size or double bed (180 × 200 cm), en-suite bathroom and air conditioning, with a fireplace in selected rooms. Includes the shuttle on arrival and departure days.',
     // Per person: half the room price.
-    price: { regular: '€6,200', earlyBird: '€6,000', basis: 'per room, for two guests', perPerson: '€3,100' },
+    price: { regular: '€6,200', earlyBird: '€6,000', basis: 'per room, for two guests', perPerson: '€3,100', perPersonEarlyBird: '€3,000' },
     compare: { guests: 'Two guests, together', bed: 'King-size or double bed', bathroom: 'En-suite', shuttle: true },
     photos: ensuitePhotosCouples,
   },
@@ -390,7 +407,9 @@ export const thespark = {
     explore: { label: 'Explore the experience', href: '#experience' },
     note: 'No artistic experience needed. Just curiosity, openness and a willingness to explore.',
     /** The essentials at a glance, under the lead (Igor, 25 November 2026). Same facts as Key facts. */
-    facts: ['1–7 February 2027', 'Quinta Javali, Aljezur', '8–12 guests', 'From €2,800 per person'],
+    facts: ['1–7 February 2027', 'Quinta Javali, Aljezur', '8–12 guests'],
+    /** Last fact: the starting price; the early-bird line shows until EARLY_BIRD_UNTIL (Igor, 30 November 2026). */
+    price: { regular: 'From €2,800 per person', earlyBird: 'Early bird from €2,600 per person, register by 6\u00a0December' },
     /**
      * Full-bleed photo behind the hero (Igor, 25 November 2026: HERO1, the gardens of Quinta
      * Javali at sunset; replaces "hero-star"). Photo: Igor Świeczak, resized only.
@@ -438,7 +457,11 @@ export const thespark = {
             { term: 'Duration', detail: '7 days, 6 nights, Monday afternoon to Sunday morning' },
             { term: 'Location', detail: 'Quinta Javali, near Aljezur, Costa Vicentina, Portugal' },
             { term: 'Group size', detail: '8–12 guests, 14 at most' },
-            { term: 'Price', detail: 'From €2,800 per person, with meals, materials and all workshops included' },
+            {
+              term: 'Price',
+              detail: 'From €2,800 per person, with meals, materials and all workshops included',
+              earlyBird: 'Early bird from €2,600 per person when you register your interest by 6\u00a0December',
+            },
           ],
         },
         {
@@ -907,6 +930,8 @@ export const thespark = {
     label: 'Register your interest',
     /** The phone register bar (Igor, 25 November 2026). */
     fromPrice: { amount: 'From €2,800', basis: 'per person' },
+    /** The same bar while the early bird runs. */
+    fromPriceEarlyBird: { amount: 'From €2,600', basis: 'per person, early bird until 6\u00a0December' },
     kicker: 'Register your interest',
     title: 'One week. One spark. A new way of seeing.',
     body: 'Join a small group for an artist-led creative retreat in Portugal’s wild south-west. Still have a question? Write it in the message field when you register.',
@@ -957,10 +982,25 @@ export const thespark = {
    * Shows a few seconds after arrival, can be closed (remembered), and disappears by
    * itself once the early-bird deadline has passed (`until`, end of 6 December, Lisbon time).
    */
+  /**
+   * The early-bird offer across the page (Igor, 30 November 2026): visitors register their interest
+   * by 6 December and Scintillart confirms the early-bird price with them personally. Every line
+   * here disappears after EARLY_BIRD_UNTIL.
+   */
+  earlyBird: {
+    /** Room cards, under the price. */
+    roomLine: 'Early bird when you register by 6\u00a0December',
+    /** After the regular price: when it applies. */
+    regularFrom: 'from 7\u00a0December',
+    /** Under the rooms table. */
+    tableNote:
+      'Early-bird prices apply when you register your interest by 6\u00a0December\u00a02026. We confirm your price with you personally.',
+  },
+
   earlyBirdNotice: {
-    until: '2026-12-07T00:00:00Z',
+    until: EARLY_BIRD_UNTIL,
     kicker: 'The Spark',
-    text: 'Early bird prices until 6\u00a0December\u00a02026.',
+    text: 'Early bird prices when you register your interest by 6\u00a0December\u00a02026.',
     close: 'Close',
     label: 'Early bird prices',
   },
