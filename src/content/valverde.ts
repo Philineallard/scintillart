@@ -1,18 +1,18 @@
 /**
  * The collaboration proposal for Valverde Lisboa, a hotel in Lisbon.
  * Single source of truth for /collaboration-proposal-valverdelisboa (booklet layout,
- * see proposal.ts). Images: public/valverde-lisboa (98 photographs, 13 November 2026;
- * the original Scintillart 64 was taken out at Philine's request and the rest renumbered).
+ * see proposal.ts). Images: public/valverde-lisboa (87 photographs, 13 November 2026;
+ * 12 of Igor's 99 were taken out at Philine's request and the rest renumbered).
  */
 import { type Proposal, type Size, selectionSteps, sheetText, shotOf } from './proposal'
 
 const P: Size = [934, 1400]
 const L: Size = [1400, 934]
-const landscape = new Set([21, 28, 29, 30, 44, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 74, 96])
-const sizes: Size[] = Array.from({ length: 98 }, (_, i) => {
+const landscape = new Set([16, 33, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 63, 85])
+const sizes: Size[] = Array.from({ length: 87 }, (_, i) => {
   const n = i + 1
   if (landscape.has(n)) return L
-  if (n === 12) return [1120, 1400]
+  if (n === 9) return [1120, 1400]
   return P
 })
 const shot = shotOf(sizes)
@@ -27,7 +27,7 @@ export const valverde: Proposal = {
   line: 'Where a spark becomes art.',
   intro: 'An evening at Valverde, told through photography: the lounges, the restaurant and the garden.',
   disciplines: 'Photography / Editorial storytelling',
-  heroImage: shot(18, 'A guest in a hat reading in a lamplit lounge', '45% 50%'),
+  heroImage: shot(13, 'A guest in a hat reading in a lamplit lounge', '45% 50%'),
 
   about: {
     label: 'About',
@@ -36,7 +36,7 @@ export const valverde: Proposal = {
       'Scintillart is a creative studio by photographer Igor Świeczak and Philine Allard, working across photography, film and editorial storytelling. We are drawn to the quiet details that give a place its soul: light moving across a wall, a table before dinner, the hush of a room just before evening.',
       'For a hotel, that means imagery with atmosphere and intent. Pictures that let a future guest feel the stay before they book it.',
     ],
-    image: shot(3, 'Window light falling across a lounge with bookshelves'),
+    image: shot(20, 'A floor lamp glowing beside an armchair in the lounge'),
   },
 
   story: {
@@ -48,20 +48,20 @@ export const valverde: Proposal = {
       { title: 'The restaurant', detail: 'Set tables, warm light and the quiet before dinner.' },
       { title: 'The garden', detail: 'Green leaves, flowers and the courtyard outside.' },
     ],
-    image: shot(80, 'Restaurant tables beside a tall plant under warm lamps'),
+    image: shot(69, 'Restaurant tables beside a tall plant under warm lamps'),
   },
 
   spread: {
-    images: [shot(36, 'Reading in an armchair under a lamp'), shot(78, 'A candlelit restaurant table set for dinner')],
+    images: [shot(25, 'Reading in an armchair under a lamp'), shot(67, 'A candlelit restaurant table set for dinner')],
     credit: 'Model: Philine Allard',
   },
 
   selection: {
     label: 'Your selection',
     title: 'Choose the images you love',
-    body: 'Every photograph on the next pages carries a number, from Scintillart 1 to Scintillart 98. Open any image to see it large, and tap the heart on the ones you would like to have.',
+    body: 'Every photograph on the next pages carries a number, from Scintillart 1 to Scintillart 87. Open any image to see it large, and tap the heart on the ones you would like to have.',
     steps: selectionSteps,
-    image: shot(47, 'A lit shelf with objects beneath a pendant lamp'),
+    image: shot(36, 'A lit shelf with objects beneath a pendant lamp'),
   },
 
   sheet: sheetText('Valverde Lisboa'),
@@ -75,10 +75,10 @@ export const valverde: Proposal = {
       { title: 'Credited with care', detail: 'Photography by Igor Świeczak, model Philine Allard.' },
     ],
     note: 'Print usage and paid campaign usage are available separately, by agreement.',
-    image: shot(79, 'A round table lit for dinner in the restaurant'),
+    image: shot(68, 'A round table lit for dinner in the restaurant'),
   },
 
-  evening: shot(51, 'The lounge in the evening, lamps lit'),
+  evening: shot(40, 'The lounge in the evening, lamps lit'),
 
   closing: {
     label: 'Looking ahead',
