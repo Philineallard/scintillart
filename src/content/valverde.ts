@@ -1,15 +1,15 @@
 /**
  * The collaboration proposal for Valverde Lisboa, a hotel in Lisbon.
  * Single source of truth for /collaboration-proposal-valverdelisboa (booklet layout,
- * see proposal.ts). Images: public/valverde-lisboa (87 photographs, 13 November 2026;
- * 12 of Igor's 99 were taken out at Philine's request and the rest renumbered).
+ * see proposal.ts). Images: public/valverde-lisboa (69 photographs, 13 November 2026;
+ * 30 of Igor's 99 were taken out at Philine's request and the rest renumbered).
  */
 import { type Proposal, type Size, selectionSteps, sheetText, shotOf } from './proposal'
 
 const P: Size = [934, 1400]
 const L: Size = [1400, 934]
-const landscape = new Set([16, 33, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 63, 85])
-const sizes: Size[] = Array.from({ length: 87 }, (_, i) => {
+const landscape = new Set([16, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 52, 67])
+const sizes: Size[] = Array.from({ length: 69 }, (_, i) => {
   const n = i + 1
   if (landscape.has(n)) return L
   if (n === 9) return [1120, 1400]
@@ -48,20 +48,20 @@ export const valverde: Proposal = {
       { title: 'The restaurant', detail: 'Set tables, warm light and the quiet before dinner.' },
       { title: 'The garden', detail: 'Green leaves, flowers and the courtyard outside.' },
     ],
-    image: shot(69, 'Restaurant tables beside a tall plant under warm lamps'),
+    image: shot(57, 'Restaurant tables beside a tall plant under warm lamps'),
   },
 
   spread: {
-    images: [shot(25, 'Reading in an armchair under a lamp'), shot(67, 'A candlelit restaurant table set for dinner')],
+    images: [shot(23, 'Standing with a book beside a glowing lamp in the lounge'), shot(59, 'Purple flowers among ferns in the garden')],
     credit: 'Model: Philine Allard',
   },
 
   selection: {
     label: 'Your selection',
     title: 'Choose the images you love',
-    body: 'Every photograph on the next pages carries a number, from Scintillart 1 to Scintillart 87. Open any image to see it large, and tap the heart on the ones you would like to have.',
+    body: 'Every photograph on the next two pages carries a number, from Scintillart 1 to Scintillart 69. Open any image to see it large, and tap the heart on the ones you would like to have.',
     steps: selectionSteps,
-    image: shot(36, 'A lit shelf with objects beneath a pendant lamp'),
+    image: shot(35, 'A lit shelf with objects beneath a pendant lamp'),
   },
 
   sheet: sheetText('Valverde Lisboa'),
@@ -75,10 +75,10 @@ export const valverde: Proposal = {
       { title: 'Credited with care', detail: 'Photography by Igor Świeczak, model Philine Allard.' },
     ],
     note: 'Print usage and paid campaign usage are available separately, by agreement.',
-    image: shot(68, 'A round table lit for dinner in the restaurant'),
+    image: shot(56, 'A round table lit for dinner in the restaurant'),
   },
 
-  evening: shot(40, 'The lounge in the evening, lamps lit'),
+  evening: shot(38, 'The lounge in the evening, lamps lit'),
 
   closing: {
     label: 'Looking ahead',
