@@ -18,6 +18,9 @@ import VenuePage from './pages/VenuePage'
  */
 const BRAND_V2 = ['/thespark', '/thespark-artists', '/privacy', '/booking-terms']
 
+/** Pages that keep the normal system cursor (Philine, December 2026). */
+const PLAIN_CURSOR = ['/collaboration-proposal-chapeuslisboetas']
+
 /**
  * After an in-app navigation: start at the top of the new page and move focus to
  * its main heading (marked with data-route-heading), so keyboard and screen-reader
@@ -55,7 +58,7 @@ export default function App() {
     <>
       <Atmosphere white={location.pathname === '/' || v2} />
       <RouteFocus />
-      {!v2 && <ScintillaCursor />}
+      {!v2 && !PLAIN_CURSOR.includes(location.pathname) && <ScintillaCursor />}
       <Routes>
         <Route path="/" element={<EntryPage />} />
         <Route path="/thespark" element={<TheSparkPage />} />
