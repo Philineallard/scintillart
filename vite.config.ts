@@ -94,6 +94,14 @@ const ROUTES: RouteHead[] = [
     index: false,
   },
   {
+    // The proposal for Chapéus Lisboetas: reachable by link, kept out of search engines.
+    file: 'collaboration-proposal-chapeuslisboetas.html',
+    path: '/collaboration-proposal-chapeuslisboetas',
+    title: 'Collaboration proposal, Chapéus Lisboetas · Scintillart',
+    description: 'One hat, worn through Lisbon. A photographic story by Scintillart for Chapéus Lisboetas.',
+    index: false,
+  },
+  {
     // Cloudflare Pages serves 404.html with a real 404 status for unknown paths;
     // the client router then shows the not-found view.
     file: '404.html',

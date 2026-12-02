@@ -4,6 +4,7 @@ import { Atmosphere } from './components/Atmosphere'
 import { ScintillaCursor } from './components/ScintillaCursor'
 import ArrivalPage from './pages/ArrivalPage'
 import ArtistsPage from './pages/ArtistsPage'
+import ChapeusPage from './pages/ChapeusPage'
 import EntryPage from './pages/EntryPage'
 import NotFound from './pages/NotFound'
 import PrivacyPage from './pages/PrivacyPage'
@@ -67,6 +68,7 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/booking-terms" element={<PrivacyPage doc={terms} />} />
         <Route path="/arrival-in-lisbon" element={<ArrivalPage />} />
+        <Route path="/collaboration-proposal-chapeuslisboetas" element={<ChapeusPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
