@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Indexable pages only. Keep in step with ROUTES in vite.config.ts. /arrival-in-lisbon, /collaboration-proposal-chapeuslisboetas and /thespark-venue (noindex for now) are deliberately left out. -->
+<!-- Indexable pages only. Keep in step with ROUTES in vite.config.ts. /arrival-in-lisbon, the /collaboration-proposal-… pages and /thespark-venue (noindex for now) are deliberately left out. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://scintillart.com/</loc>

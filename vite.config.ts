@@ -102,6 +102,14 @@ const ROUTES: RouteHead[] = [
     index: false,
   },
   {
+    // The proposal for Valverde Lisboa: reachable by link, kept out of search engines.
+    file: 'collaboration-proposal-valverdelisboa.html',
+    path: '/collaboration-proposal-valverdelisboa',
+    title: 'Collaboration proposal, Valverde Lisboa · Scintillart',
+    description: 'An evening at Valverde, told through photography by Scintillart.',
+    index: false,
+  },
+  {
     // Cloudflare Pages serves 404.html with a real 404 status for unknown paths;
     // the client router then shows the not-found view.
     file: '404.html',

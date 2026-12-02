@@ -4,7 +4,9 @@ import { Atmosphere } from './components/Atmosphere'
 import { ScintillaCursor } from './components/ScintillaCursor'
 import ArrivalPage from './pages/ArrivalPage'
 import ArtistsPage from './pages/ArtistsPage'
-import ChapeusPage from './pages/ChapeusPage'
+import ProposalBooklet from './pages/ProposalBooklet'
+import { chapeus } from './content/chapeus'
+import { valverde } from './content/valverde'
 import EntryPage from './pages/EntryPage'
 import NotFound from './pages/NotFound'
 import PrivacyPage from './pages/PrivacyPage'
@@ -19,7 +21,7 @@ import VenuePage from './pages/VenuePage'
 const BRAND_V2 = ['/thespark', '/thespark-artists', '/privacy', '/booking-terms']
 
 /** Pages that keep the normal system cursor (Philine, December 2026). */
-const PLAIN_CURSOR = ['/collaboration-proposal-chapeuslisboetas']
+const PLAIN_CURSOR = ['/collaboration-proposal-chapeuslisboetas', '/collaboration-proposal-valverdelisboa']
 
 /**
  * After an in-app navigation: start at the top of the new page and move focus to
@@ -71,7 +73,9 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/booking-terms" element={<PrivacyPage doc={terms} />} />
         <Route path="/arrival-in-lisbon" element={<ArrivalPage />} />
-        <Route path="/collaboration-proposal-chapeuslisboetas" element={<ChapeusPage />} />
+        {/* Client proposals (booklets, link only): content in src/content/<client>.ts. */}
+        <Route path="/collaboration-proposal-chapeuslisboetas" element={<ProposalBooklet key="chapeus" p={chapeus} />} />
+        <Route path="/collaboration-proposal-valverdelisboa" element={<ProposalBooklet key="valverde" p={valverde} />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
