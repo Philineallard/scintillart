@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philine Allard, model portfolio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/PlayfairDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.woff2) format('woff2');font-weight:500 700;font-display:swap}
+/* VOICE: quiet, confident, editorial; the book an agency flips through in a minute
+   IDEA: a model's printed book: one spread at a time, centre fold, name and stats up front
+   PICTURE: Igor's photographs, full height, two to a spread
+   COLOUR and TYPE: white paper on a warm stone ground, near-black ink; Playfair Display titles, Poppins text
+   LAYOUT: 1120x800 spreads scaled to fit; phones get the spreads stacked */
+:root{color-scheme:light;--bg:#ebe7e1;--paper:#fbfaf8;--ink:#161514;--soft:#5d5852;--line:rgba(22,21,20,.16);
+--sans:Poppins,'Helvetica Neue',Arial,sans-serif;--serif:'Playfair Display','Times New Roman',serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:clip}
+a{color:var(--ink)}
+.wrap{min-height:100vh;padding:clamp(16px,4vw,48px) 16px 28px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.stage{width:100%;max-width:1120px;position:relative}
+.deck{width:1120px;height:800px;position:absolute;top:0;left:50%;margin-left:-560px;transform-origin:50% 0}
+.spread{position:absolute;inset:0;display:none;background:var(--paper);box-shadow:0 20px 60px rgba(22,21,20,.18)}
+.spread.on{display:flex;animation:turn .6s cubic-bezier(.22,1,.36,1)}
+@keyframes turn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.spread.on{animation:none}}
+.fold{position:absolute;top:0;left:530px;width:60px;height:100%;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.08) 50%,rgba(0,0,0,0));pointer-events:none;z-index:2}
+.half{width:560px;height:800px;flex:none}
+img.ph{display:block;object-fit:cover;background:#ddd8d0}
+.pair{gap:20px;padding:0}
+.pair img.ph{width:550px;height:800px}
+.page-no{position:absolute;bottom:18px;font-size:10px;letter-spacing:.2em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5);z-index:3}
+.page-no.l{left:24px}.page-no.r{right:24px}
+/* cover / contact */
+.panel{padding:64px 60px;display:flex;flex-direction:column;justify-content:space-between}
+.kicker{margin:0;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--soft)}
+.name{margin:0;font-family:var(--serif);font-weight:400;font-size:88px;line-height:.98;letter-spacing:-.01em}
+.line{margin:16px 0 0;font-family:var(--serif);font-style:italic;font-size:21px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;margin:0;font-size:13px}
+.stats dt{font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--soft);padding-top:2px}
+.stats dd{margin:0;letter-spacing:.02em}
+.todo{color:#a3631c}
+.contact{display:grid;gap:6px;font-size:13px;letter-spacing:.02em}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0;width:max-content}
+.credit{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.rule{width:40px;height:1px;background:var(--ink)}
+/* nav */
+.nav{width:100%;max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btn{min-height:44px;padding:0 18px;border:1px solid rgba(22,21,20,.3);border-radius:999px;background:transparent;font:13px var(--sans);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover:not(:disabled){border-color:var(--ink)}.btn:disabled{opacity:.3;cursor:default}
+.btn:focus-visible,.dot:focus-visible,.contact a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.dot{width:26px;height:44px;border:0;padding:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dot span{display:block;width:7px;height:7px;border-radius:999px;background:rgba(22,21,20,.25);transition:width .3s}
+.dot[aria-current=true] span{width:22px;background:var(--ink)}
+.foot{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+@media (max-width:760px){
+ .stage{height:auto!important}
+ .deck{position:static;width:100%;height:auto;margin:0;transform:none!important;display:flex;flex-direction:column;gap:20px}
+ .spread{position:relative;display:flex!important;flex-direction:column;animation:none!important;box-shadow:0 10px 30px rgba(22,21,20,.14)}
+ .fold,.nav,.page-no{display:none}
+ .half,.pair img.ph{width:100%;height:auto}
+ img.ph{aspect-ratio:2/3}
+ .pair{gap:10px}
+ .panel{padding:40px 26px;gap:34px}
+ .name{font-size:58px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="stage" id="stage">
+  <div class="deck" id="deck">
+
+   <section class="spread on" aria-label="Cover">
+    <img class="ph half" src="img/p15.webp" alt="Philine Allard, portrait in a long grey coat by a balcony door" style="object-position:50% 35%">
+    <div class="half panel">
+     <p class="kicker">Model portfolio</p>
+     <div>
+      <h1 class="name">Philine<br>Allard</h1>
+      <p class="line">Based in Alentejo, Portugal</p>
+     </div>
+     <dl class="stats">
+      <dt>Height</dt><dd>1.74 m</dd>
+      <dt>Weight</dt><dd>58 kg</dd>
+      <dt>Dress size</dt><dd>EU 34 to 36</dd>
+      <dt>Shoes</dt><dd>EU 40</dd>
+      <dt>Eyes</dt><dd>Green / grey</dd>
+      <dt>Languages</dt><dd>Dutch, English, French</dd>
+     </dl>
+     <p class="credit">Photography Igor Świeczak</p>
+    </div>
+    <div class="fold" aria-hidden="true"></div>
+   </section>
+
+   <section class="spread pair" aria-label="Photographs 1">
+    <img class="ph" src="img/p11.webp" alt="Walking down a cobbled Lisbon street in a hat and patterned scarf">
+    <img class="ph" src="img/p13.webp" alt="Standing in a doorway in a long grey coat" style="object-position:50% 40%">
+    <span class="page-no l">01</span><span class="page-no r">02</span>
+    <div class="fold" aria-hidden="true"></div>
+   </section>
+
+   <section class="spread pair" aria-label="Photographs 2">
+    <img class="ph" src="img/p10.webp" alt="Seated on stone steps in a wide-brimmed hat">
+    <img class="ph" src="img/p18.webp" alt="Standing on a Lisbon pavement in a hat, smiling">
+    <span class="page-no l">03</span><span class="page-no r">04</span>
+    <div class="fold" aria-hidden="true"></div>
+   </section>
+
+   <section class="spread pair" aria-label="Photographs 3">
+    <img class="ph" src="img/p27.webp" alt="Full length in a green skirt and hat by a café terrace">
+    <img class="ph" src="img/p29.webp" alt="Seated on old stone steps in a green skirt and hat at dusk">
+    <span class="page-no l">05</span><span class="page-no r">06</span>
+    <div class="fold" aria-hidden="true"></div>
+   </section>
+
+   <section class="spread pair" aria-label="Photographs 4">
+    <img class="ph" src="img/p4.webp" alt="Silhouette against an open window, leaning on the sill" style="object-position:40% 50%">
+    <img class="ph" src="img/p16.webp" alt="Leaning in a balcony doorway in a long coat">
+    <span class="page-no l">07</span><span class="page-no r">08</span>
+    <div class="fold" aria-hidden="true"></div>
+   </section>
+
+   <section class="spread pair" aria-label="Photographs 5">
+    <img class="ph" src="img/p21.webp" alt="Reading in a hat in a lamplit lounge">
+    <img class="ph" src="img/p6.webp" alt="Sitting on sunlit steps in a hat and white jacket">
+    <span class="page-no l">09</span><span class="page-no r">10</span>
+    <div class="fold" aria-hidden="true"></div>
+   </section>
+
+   <section class="spread pair" aria-label="Photographs 6">
+    <img class="ph" src="img/p28.webp" alt="Seated at the top of stone steps at dusk">
+    <img class="ph" src="img/p12.webp" alt="Walking towards the camera on a Lisbon street">
+    <span class="page-no l">11</span><span class="page-no r">12</span>
+    <div class="fold" aria-hidden="true"></div>
+   </section>
+
+   <section class="spread" aria-label="Contact">
+    <img class="ph half" src="img/p1.webp" alt="Profile under the brim of a black hat, in low light">
+    <div class="half panel" style="justify-content:center;gap:40px">
+     <div>
+      <h2 class="name" style="font-size:56px">Philine<br>Allard</h2>
+      <p class="line">Available for bookings</p>
+     </div>
+     <span class="rule"></span>
+     <div class="contact">
+      <a href="https://instagram.com/philine.allard" rel="noopener">instagram.com/philine.allard</a>
+     </div>
+     <p class="credit">All photographs © Igor Świeczak, 2026</p>
+    </div>
+    <div class="fold" aria-hidden="true"></div>
+   </section>
+
+  </div>
+ </div>
+ <nav class="nav" aria-label="Pages">
+  <button class="btn" type="button" id="prev"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>Previous</button>
+  <div class="dots" id="dots"></div>
+  <button class="btn" type="button" id="next">Next<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+ </nav>
+ <p class="foot">Philine Allard · Model portfolio</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

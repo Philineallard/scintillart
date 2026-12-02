@@ -50,3 +50,8 @@
 
 /thespark-venue.html
   X-Robots-Tag: noindex
+
+# Philine's personal model portfolio (static page in public/philine.portfolio/, not part of the app):
+# reachable by link, out of search results.
+/philine.portfolio/*
+  X-Robots-Tag: noindex, nofollow
