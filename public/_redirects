@@ -1,3 +1,5 @@
+# Philine's model portfolio lives at /philine.portfolio/ (a folder), so add the slash.
+/philine.portfolio  /philine.portfolio/  301
 # Cloudflare Pages redirects (applied before static files). Keep in step with src/App.tsx.
 /retreats       /thespark        301
 /retreats.html  /thespark        301
