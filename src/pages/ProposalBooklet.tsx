@@ -2,25 +2,24 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEv
 import { Logotype } from '../components/Logotype'
 import { brand } from '../content/brand'
 import type { ArrivalImage, ArrivalItem } from '../content/arrival'
-import { CHAPEUS_DIR, chapeus, shots } from '../content/chapeus'
+import type { Proposal } from '../content/proposal'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import styles from './ChapeusPage.module.css'
+import styles from './ProposalBooklet.module.css'
 
 const base = import.meta.env.BASE_URL
-const src = (n: number, thumb = false) => `${base}${CHAPEUS_DIR}/scintillart-${n}${thumb ? '-thumb' : ''}.webp`
-const STORE = 'scintillart-chapeus-selection'
-const TOTAL = shots.length
 /** The booklet is drawn at this size and scaled to fit; phones get the spreads stacked. */
 const W = 1120
 const H = 800
 const STACK = '(max-width: 760px)'
+/** Photographs per contact-sheet spread: 32 (8 × 4) when they all fit, else 40 (10 × 4). */
+const layoutFor = (total: number) => (total <= 32 ? { per: 32, cols: 8 } : { per: 40, cols: 10 })
 
-/** Photographs on this page are for viewing only: no dragging them out of the page. */
-function Photo({ image, className, eager = false }: { image: ArrivalImage; className?: string; eager?: boolean }) {
+/** Photographs are for viewing only: no dragging them out of the page. */
+function Photo({ dir, image, className, eager = false }: { dir: string; image: ArrivalImage; className?: string; eager?: boolean }) {
   return (
     <img
       className={[styles.photo, className].filter(Boolean).join(' ')}
-      src={`${base}${CHAPEUS_DIR}/${image.slug}.webp`}
+      src={`${base}${dir}/${image.slug}.webp`}
       width={image.w}
       height={image.h}
       alt={image.alt}
@@ -66,9 +65,19 @@ function Heart() {
   )
 }
 
-/** The numbered contact sheet with its selection; the viewer opens on top. */
-function Sheet({ picked, toggle, onOpen }: { picked: number[]; toggle: (n: number) => void; onOpen: (n: number, e: MouseEvent<HTMLButtonElement>) => void }) {
-  const s = chapeus.sheet
+type SheetProps = {
+  p: Proposal
+  numbers: number[]
+  label: string
+  cols: number
+  picked: number[]
+  toggle: (n: number) => void
+  onOpen: (n: number, e: MouseEvent<HTMLButtonElement>) => void
+}
+
+/** One spread of the numbered contact sheet, with the selection bar. */
+function Sheet({ p, numbers, label, cols, picked, toggle, onOpen }: SheetProps) {
+  const s = p.sheet
   const [status, setStatus] = useState('')
   const list = picked.map((n) => `Scintillart ${n}`).join(', ')
   const mail =
@@ -87,8 +96,10 @@ function Sheet({ picked, toggle, onOpen }: { picked: number[]; toggle: (n: numbe
     <div className={`${styles.sheet} ${styles.paper}`}>
       <div className={styles.sheetHead}>
         <div>
-          <p className={styles.label}>{s.label}</p>
-          <h2 className={styles.heading}>{s.title}</h2>
+          <p className={styles.label}>{label}</p>
+          <h2 className={styles.heading}>
+            Scintillart {numbers[0]} to {numbers[numbers.length - 1]}
+          </h2>
         </div>
         <div className={styles.selbar}>
           <p className={styles.count} aria-live="polite">
@@ -102,13 +113,20 @@ function Sheet({ picked, toggle, onOpen }: { picked: number[]; toggle: (n: numbe
           </a>
         </div>
       </div>
-      <ul className={styles.grid}>
-        {shots.map(({ n }) => {
+      <ul className={styles.grid} style={{ ['--cols' as string]: cols }}>
+        {numbers.map((n) => {
           const on = picked.includes(n)
           return (
             <li key={n} className={styles.cell} data-picked={on ? '' : undefined}>
               <button type="button" className={styles.open} onClick={(e) => onOpen(n, e)} aria-label={`Open Scintillart ${n}`}>
-                <img className={styles.thumb} src={src(n, true)} alt="" loading="lazy" decoding="async" draggable={false} />
+                <img
+                  className={styles.thumb}
+                  src={`${base}${p.dir}/scintillart-${n}-thumb.webp`}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
                 <span className={styles.num}>Scintillart {n}</span>
               </button>
               <button type="button" className={styles.heart} aria-pressed={on} aria-label={`Select Scintillart ${n}`} onClick={() => toggle(n)}>
@@ -123,15 +141,17 @@ function Sheet({ picked, toggle, onOpen }: { picked: number[]; toggle: (n: numbe
 }
 
 /**
- * /collaboration-proposal-chapeuslisboetas: the proposal for Chapéus Lisboetas as a booklet
- * of spreads you page through (Previous / Next, dots, arrow keys), the same layout as the
- * Scintillart portfolio booklet. Spread 6 is the numbered selection (Scintillart 1 to 32).
- * On phones the spreads stack into one scroll. Reachable by link only (noindex).
+ * A client proposal (/collaboration-proposal-…) as a booklet of spreads you page through
+ * (Previous / Next, dots, arrow keys), the same layout as the Scintillart portfolio booklet.
+ * After "Your selection" come the numbered contact sheets (Scintillart 1 to N), one or more
+ * spreads. On phones the spreads stack into one scroll. Reachable by link only (noindex).
  * Right-click, dragging, saving and printing are blocked as a deterrent; screenshots can't be.
  */
-export default function ChapeusPage() {
-  const c = chapeus
-  useDocumentTitle(`Collaboration proposal, Chapéus Lisboetas · ${brand.name}`)
+export default function ProposalBooklet({ p }: { p: Proposal }) {
+  useDocumentTitle(p.docTitle)
+  const total = p.sizes.length
+  const { per, cols } = layoutFor(total)
+  const src = (n: number) => `${base}${p.dir}/scintillart-${n}.webp`
 
   const [page, setPage] = useState(0)
   const [scale, setScale] = useState(1)
@@ -143,26 +163,29 @@ export default function ChapeusPage() {
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORE) ?? '[]')
-      if (Array.isArray(saved)) setPicked(saved.filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL))
+      const saved = JSON.parse(localStorage.getItem(p.store) ?? '[]')
+      if (Array.isArray(saved)) setPicked(saved.filter((n) => Number.isInteger(n) && n >= 1 && n <= total))
     } catch {
       /* no storage: the selection simply isn't remembered */
     }
-  }, [])
+  }, [p.store, total])
 
-  const toggle = useCallback((n: number) => {
-    setPicked((prev) => {
-      const next = prev.includes(n) ? prev.filter((x) => x !== n) : [...prev, n].sort((a, b) => a - b)
-      try {
-        localStorage.setItem(STORE, JSON.stringify(next))
-      } catch {
-        /* ignore */
-      }
-      return next
-    })
-  }, [])
+  const toggle = useCallback(
+    (n: number) => {
+      setPicked((prev) => {
+        const next = prev.includes(n) ? prev.filter((x) => x !== n) : [...prev, n].sort((a, b) => a - b)
+        try {
+          localStorage.setItem(p.store, JSON.stringify(next))
+        } catch {
+          /* ignore */
+        }
+        return next
+      })
+    },
+    [p.store],
+  )
 
-  const show = (n: number) => setOpen(((n - 1 + TOTAL) % TOTAL) + 1)
+  const show = (n: number) => setOpen(((n - 1 + total) % total) + 1)
   const openViewer = (n: number, e: MouseEvent<HTMLButtonElement>) => {
     opener.current = e.currentTarget
     setOpen(n)
@@ -170,121 +193,144 @@ export default function ChapeusPage() {
   }
   const closeViewer = () => dialog.current?.close()
 
-  const spreads: { label: string; body: ReactNode; className?: string }[] = [
+  const sheets = Array.from({ length: Math.ceil(total / per) }, (_, i) =>
+    Array.from({ length: Math.min(per, total - i * per) }, (_, j) => i * per + j + 1),
+  )
+
+  const spreads: { key: string; label: string; body: ReactNode; className?: string }[] = [
     {
+      key: 'cover',
       label: 'Cover',
       body: (
         <>
-          <Photo image={c.heroImage} className={styles.half} eager />
+          <Photo dir={p.dir} image={p.heroImage} className={styles.half} eager />
           <div className={`${styles.half} ${styles.cover} ${styles.paper}`}>
-            <p className={styles.label}>{c.eyebrow}</p>
+            <p className={styles.label}>{p.eyebrow}</p>
             <div className={styles.brandBlock}>
               <span className={styles.wordmark}>
                 <Logotype />
               </span>
-              <p className={styles.line}>{c.line}</p>
+              <p className={styles.line}>{p.line}</p>
             </div>
             <div className={styles.brandBlock}>
               <span className={styles.rule} />
               <h1 className={styles.coverTitle} tabIndex={-1} data-route-heading="">
-                {c.title}
+                {p.title}
               </h1>
-              <p className={styles.body}>{c.intro}</p>
+              <p className={styles.body}>{p.intro}</p>
             </div>
-            <p className={styles.label}>{c.disciplines}</p>
+            <p className={styles.label}>{p.disciplines}</p>
           </div>
           <Fold />
         </>
       ),
     },
     {
-      label: c.about.label,
+      key: 'about',
+      label: p.about.label,
       className: styles.reverse,
       body: (
         <>
-          <Text label={`01   ${c.about.label}`} title={c.about.title}>
-            {c.about.body.map((p) => (
-              <p key={p} className={styles.body}>
-                {p}
+          <Text label={`01   ${p.about.label}`} title={p.about.title}>
+            {p.about.body.map((t) => (
+              <p key={t} className={styles.body}>
+                {t}
               </p>
             ))}
           </Text>
-          <Photo image={c.about.image} className={styles.half} />
+          <Photo dir={p.dir} image={p.about.image} className={styles.half} />
           <Fold />
         </>
       ),
     },
     {
-      label: c.story.label,
+      key: 'story',
+      label: p.story.label,
       body: (
         <>
-          <Photo image={c.story.image} className={styles.half} />
-          <Text label={`02   ${c.story.label}`} title={c.story.title}>
-            <p className={styles.body}>{c.story.body}</p>
-            <Items items={c.story.moments} />
+          <Photo dir={p.dir} image={p.story.image} className={styles.half} />
+          <Text label={`02   ${p.story.label}`} title={p.story.title}>
+            <p className={styles.body}>{p.story.body}</p>
+            <Items items={p.story.moments} />
           </Text>
           <Fold />
         </>
       ),
     },
     {
+      key: 'pair',
       label: 'Photographs',
       className: `${styles.two} ${styles.paper}`,
       body: (
         <>
-          {c.spread.images.map((image) => (
-            <Photo key={image.slug} image={image} className={styles.pairPhoto} />
+          {p.spread.images.map((image) => (
+            <Photo key={image.slug} dir={p.dir} image={image} className={styles.pairPhoto} />
           ))}
-          <p className={styles.credit}>{c.spread.credit}</p>
+          <p className={styles.credit}>{p.spread.credit}</p>
           <Fold />
         </>
       ),
     },
     {
-      label: c.selection.label,
+      key: 'selection',
+      label: p.selection.label,
       className: styles.reverse,
       body: (
         <>
-          <Text label={`03   ${c.selection.label}`} title={c.selection.title}>
-            <p className={styles.body}>{c.selection.body}</p>
-            <Items items={c.selection.steps} />
+          <Text label={`03   ${p.selection.label}`} title={p.selection.title}>
+            <p className={styles.body}>{p.selection.body}</p>
+            <Items items={p.selection.steps} />
           </Text>
-          <Photo image={c.selection.image} className={styles.half} />
+          <Photo dir={p.dir} image={p.selection.image} className={styles.half} />
           <Fold />
         </>
       ),
     },
+    ...sheets.map((numbers, i) => ({
+      key: `sheet-${i}`,
+      label: sheets.length > 1 ? `${p.sheet.label}, ${i + 1} of ${sheets.length}` : p.sheet.label,
+      body: (
+        <Sheet
+          p={p}
+          numbers={numbers}
+          label={sheets.length > 1 ? `${p.sheet.label}   ${i + 1} / ${sheets.length}` : p.sheet.label}
+          cols={cols}
+          picked={picked}
+          toggle={toggle}
+          onOpen={openViewer}
+        />
+      ),
+    })),
     {
-      label: c.sheet.label,
-      body: <Sheet picked={picked} toggle={toggle} onOpen={openViewer} />,
-    },
-    {
-      label: c.create.label,
+      key: 'create',
+      label: p.create.label,
       className: styles.reverse,
       body: (
         <>
-          <Text label={`04   ${c.create.label}`} title={c.create.title}>
-            <Items items={c.create.items} />
-            <p className={styles.note}>{c.create.note}</p>
+          <Text label={`04   ${p.create.label}`} title={p.create.title}>
+            <Items items={p.create.items} />
+            <p className={styles.note}>{p.create.note}</p>
           </Text>
-          <Photo image={c.create.image} className={styles.half} />
+          <Photo dir={p.dir} image={p.create.image} className={styles.half} />
           <Fold />
         </>
       ),
     },
     {
+      key: 'evening',
       label: 'Evening',
       className: styles.wide,
-      body: <Photo image={c.evening} className={styles.full} />,
+      body: <Photo dir={p.dir} image={p.evening} className={styles.full} />,
     },
     {
-      label: c.closing.label,
+      key: 'closing',
+      label: p.closing.label,
       body: (
         <>
-          <Text label={`05   ${c.closing.label}`} title={c.closing.title}>
-            {c.closing.body.map((p) => (
-              <p key={p} className={styles.body}>
-                {p}
+          <Text label={`05   ${p.closing.label}`} title={p.closing.title}>
+            {p.closing.body.map((t) => (
+              <p key={t} className={styles.body}>
+                {t}
               </p>
             ))}
           </Text>
@@ -304,7 +350,7 @@ export default function ChapeusPage() {
               loading="lazy"
               draggable={false}
             />
-            <p className={styles.label}>{c.closing.names}</p>
+            <p className={styles.label}>{p.closing.names}</p>
             <a className={styles.mail} href={`mailto:${brand.contact.email}`}>
               {brand.contact.email}
             </a>
@@ -340,8 +386,8 @@ export default function ChapeusPage() {
         return
       }
       if (dialog.current?.open) {
-        if (e.key === 'ArrowLeft') setOpen((n) => ((n - 2 + TOTAL) % TOTAL) + 1)
-        if (e.key === 'ArrowRight') setOpen((n) => (n % TOTAL) + 1)
+        if (e.key === 'ArrowLeft') setOpen((n) => ((n - 2 + total) % total) + 1)
+        if (e.key === 'ArrowRight') setOpen((n) => (n % total) + 1)
         return
       }
       if (window.matchMedia(STACK).matches) return
@@ -350,7 +396,7 @@ export default function ChapeusPage() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [go, page])
+  }, [go, page, total])
 
   return (
     <main className={styles.page} onContextMenu={(e) => e.preventDefault()} onDragStart={(e) => e.preventDefault()}>
@@ -358,7 +404,7 @@ export default function ChapeusPage() {
         <div className={styles.deck}>
           {spreads.map((s, i) => (
             <section
-              key={s.label}
+              key={s.key}
               className={[styles.spread, s.className].filter(Boolean).join(' ')}
               data-on={i === page ? '' : undefined}
               aria-label={s.label}
@@ -379,7 +425,7 @@ export default function ChapeusPage() {
         <div className={styles.dots}>
           {spreads.map((s, i) => (
             <button
-              key={s.label}
+              key={s.key}
               type="button"
               className={styles.dot}
               aria-current={i === page ? 'page' : undefined}
@@ -397,7 +443,7 @@ export default function ChapeusPage() {
           </svg>
         </button>
       </nav>
-      <p className={styles.copyright}>{c.sheet.copyright}</p>
+      <p className={styles.copyright}>{p.sheet.copyright}</p>
 
       <dialog
         ref={dialog}

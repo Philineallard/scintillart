@@ -1,5 +1,5 @@
 /*
- * /collaboration-proposal-chapeuslisboetas: a booklet of 1120 × 800 spreads with a centre
+ * The client proposal booklets (/collaboration-proposal-…): a booklet of 1120 × 800 spreads with a centre
  * fold, paged with Previous / Next, dots and the arrow keys, scaled to fit the window.
  * Same look as the Scintillart portfolio booklet: bone paper with grain, ink type,
  * Playfair Display headings, Poppins text. Phones (760px and below): the spreads stack.
@@ -26,7 +26,7 @@
 
 .paper {
   background-color: var(--paper-c);
-  background-image: url('/chapeus-lisboetas/grain.png');
+  background-image: url('/proposal/grain.png');
   background-size: 320px 320px;
 }
 
@@ -320,8 +320,8 @@
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr)); /* always four rows, so a short last sheet keeps the same cell size */
   min-height: 0;
   gap: 10px;
 }
@@ -678,6 +678,7 @@
 
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
     grid-auto-rows: auto;
   }
 

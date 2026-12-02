@@ -1,37 +1,25 @@
 /**
  * The collaboration proposal for Chapéus Lisboetas, a Lisbon hat maker.
- * Single source of truth for /collaboration-proposal-chapeuslisboetas.
- * Laid out as a booklet of spreads (like the Scintillart portfolio booklet), plus a numbered selection of the
- * photographs (Scintillart 1 to 32) so they can choose the ones they like.
- * Images live in public/chapeus-lisboetas (max 1400px, webp, plus 480px thumbnails).
- * The numbers match "Scintillart numbered/numbering.csv" in Philine's folder,
- * which maps each number to Igor's original file.
+ * Single source of truth for /collaboration-proposal-chapeuslisboetas (booklet layout,
+ * see proposal.ts). Images: public/chapeus-lisboetas.
  */
-import type { ArrivalImage, ArrivalItem } from './arrival'
+import { type Proposal, type Size, selectionSteps, sheetText, shotOf } from './proposal'
 
-export const CHAPEUS_DIR = 'chapeus-lisboetas'
-
-const PORTRAIT = { w: 934, h: 1400 }
-const LANDSCAPE = { w: 1400, h: 934 }
-
-/** Orientation of each numbered photograph (index 0 is Scintillart 1). */
-const landscape = new Set([25, 26, 27, 28, 29])
-const square45 = new Set([14]) // 1120 × 1400
-
-export type ChapeusShot = { n: number; w: number; h: number }
-
-export const shots: ChapeusShot[] = Array.from({ length: 32 }, (_, i) => {
+const P: Size = [934, 1400]
+const L: Size = [1400, 934]
+const sizes: Size[] = Array.from({ length: 32 }, (_, i) => {
   const n = i + 1
-  const size = landscape.has(n) ? LANDSCAPE : square45.has(n) ? { w: 1120, h: 1400 } : PORTRAIT
-  return { n, ...size }
+  if (n >= 25 && n <= 29) return L
+  if (n === 14) return [1120, 1400]
+  return P
 })
+const shot = shotOf(sizes)
 
-const shot = (n: number, alt: string, focus?: string): ArrivalImage => {
-  const s = shots[n - 1]
-  return { slug: `scintillart-${n}`, w: s.w, h: s.h, alt, focus }
-}
-
-export const chapeus = {
+export const chapeus: Proposal = {
+  dir: 'chapeus-lisboetas',
+  sizes,
+  store: 'scintillart-chapeus-selection',
+  docTitle: 'Collaboration proposal, Chapéus Lisboetas · Scintillart',
   eyebrow: 'A collaboration proposal',
   title: 'For Chapéus Lisboetas',
   line: 'Where a spark becomes art.',
@@ -57,7 +45,7 @@ export const chapeus = {
       { title: 'The streets', detail: 'Tiled façades, cobbled pavements and an unhurried walk through the city.' },
       { title: 'The steps', detail: 'A pause on old stone stairs, the brim catching the light.' },
       { title: 'The evening', detail: 'Lamplight, a book and a quiet lounge as the day closes.' },
-    ] satisfies ArrivalItem[],
+    ],
     image: shot(13, 'A close portrait under the brim of the hat', '50% 30%'),
   },
 
@@ -70,23 +58,11 @@ export const chapeus = {
     label: 'Your selection',
     title: 'Choose the images you love',
     body: 'Every photograph on the next page carries a number, from Scintillart 1 to Scintillart 32. Open any image to see it large, and tap the heart on the ones you would like to have.',
-    steps: [
-      { title: 'Open', detail: 'Tap a photograph to view it full size, and move through the set with the arrows.' },
-      { title: 'Mark', detail: 'Tap the heart to add an image to your selection.' },
-      { title: 'Send', detail: 'Copy your list and send it to us by email, or simply reply with the numbers.' },
-    ] satisfies ArrivalItem[],
+    steps: selectionSteps,
     image: shot(14, 'Laughing in the hat beside a street vendor'),
   },
 
-  sheet: {
-    label: 'The photographs',
-    title: 'Scintillart 1 to 32',
-    empty: 'Nothing selected yet',
-    copy: 'Copy my selection',
-    email: 'Email my selection',
-    mailSubject: 'Our selection, Chapéus Lisboetas',
-    copyright: 'All photographs © Igor Świeczak / Scintillart. Shared for viewing and selection only.',
-  },
+  sheet: sheetText('Chapéus Lisboetas'),
 
   create: {
     label: 'For Chapéus Lisboetas',
@@ -95,7 +71,7 @@ export const chapeus = {
       { title: 'Your chosen photographs', detail: 'Professionally edited, for your website, online shop, social media and other web use.' },
       { title: 'Your hats in real life', detail: 'Worn in the streets, on the steps and in the lamplit rooms of the city they are named after.' },
       { title: 'Credited with care', detail: 'Photography by Igor Świeczak, model Philine Allard.' },
-    ] satisfies ArrivalItem[],
+    ],
     note: 'Print usage and paid campaign usage are available separately, by agreement.',
     image: shot(28, 'At a café table among plants in the hat', '58% 50%'),
   },
