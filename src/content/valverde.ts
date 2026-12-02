@@ -52,7 +52,7 @@ export const valverde: Proposal = {
   },
 
   spread: {
-    images: [shot(15, 'Reading in a hat by the window in the lounge'), shot(59, 'Purple flowers among ferns in the garden')],
+    images: [shot(15, 'Reading in a hat by the window in the lounge'), shot(22, 'Reading a book by lamplight under a painted ceiling')],
     credit: 'Model: Philine Allard',
   },
 
