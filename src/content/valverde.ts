@@ -61,7 +61,7 @@ export const valverde: Proposal = {
     title: 'Choose the images you love',
     body: 'Every photograph on the next two pages carries a number, from Scintillart 1 to Scintillart 69. Open any image to see it large, and tap the heart on the ones you would like to have.',
     steps: selectionSteps,
-    image: shot(35, 'A lit shelf with objects beneath a pendant lamp'),
+    image: shot(28, 'Seated in a hat among the lamps of the lounge'),
   },
 
   sheet: sheetText('Valverde Lisboa'),
