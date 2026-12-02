@@ -1,7 +1,7 @@
 /**
  * The collaboration proposal for Chapéus Lisboetas, a Lisbon hat maker.
  * Single source of truth for /collaboration-proposal-chapeuslisboetas.
- * Same structure and voice as /arrival-in-lisbon, plus a numbered selection of the
+ * Laid out as a booklet of spreads (like the Scintillart portfolio booklet), plus a numbered selection of the
  * photographs (Scintillart 1 to 32) so they can choose the ones they like.
  * Images live in public/chapeus-lisboetas (max 1400px, webp, plus 480px thumbnails).
  * The numbers match "Scintillart numbered/numbering.csv" in Philine's folder,
@@ -37,7 +37,7 @@ export const chapeus = {
   line: 'Where a spark becomes art.',
   intro: 'One hat, worn through Lisbon. A photographic story told in the streets, on the steps and by lamplight.',
   disciplines: 'Photography / Editorial storytelling',
-  heroImage: shot(28, 'A woman in a wide-brimmed hat at a café table among plants', '58% 45%'),
+  heroImage: shot(5, 'Seated on stone steps in the hat', '50% 40%'),
 
   about: {
     label: 'About',
@@ -69,7 +69,7 @@ export const chapeus = {
   selection: {
     label: 'Your selection',
     title: 'Choose the images you love',
-    body: 'Every photograph below carries a number, from Scintillart 1 to Scintillart 32. Open any image to see it large, and tap the heart on the ones you would like to have.',
+    body: 'Every photograph on the next page carries a number, from Scintillart 1 to Scintillart 32. Open any image to see it large, and tap the heart on the ones you would like to have.',
     steps: [
       { title: 'Open', detail: 'Tap a photograph to view it full size, and move through the set with the arrows.' },
       { title: 'Mark', detail: 'Tap the heart to add an image to your selection.' },
@@ -97,7 +97,7 @@ export const chapeus = {
       { title: 'Credited with care', detail: 'Photography by Igor Świeczak, model Philine Allard.' },
     ] satisfies ArrivalItem[],
     note: 'Print usage and paid campaign usage are available separately, by agreement.',
-    image: shot(5, 'Seated on stone steps in the hat'),
+    image: shot(28, 'At a café table among plants in the hat', '58% 50%'),
   },
 
   evening: shot(25, 'A lamplit lounge in the evening'),
