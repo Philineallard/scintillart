@@ -110,6 +110,14 @@ const ROUTES: RouteHead[] = [
     index: false,
   },
   {
+    // The proposal for Max Mara: reachable by link, kept out of search engines.
+    file: 'collaboration-proposal-maxmara.html',
+    path: '/collaboration-proposal-maxmara',
+    title: 'Collaboration proposal, Max Mara · Scintillart',
+    description: 'One coat, one afternoon in Lisbon, told through photography by Scintillart.',
+    index: false,
+  },
+  {
     // Cloudflare Pages serves 404.html with a real 404 status for unknown paths;
     // the client router then shows the not-found view.
     file: '404.html',
