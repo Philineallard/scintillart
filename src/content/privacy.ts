@@ -7,7 +7,9 @@
  * security section, a note on minors), kept to what scintillart.com actually does:
  * - the "Register your interest" form on /thespark (Cloudflare Pages Function → Resend →
  *   the Zoho Mail inbox hello@scintillart.com);
- * - no cookies, no analytics, no advertising; self-hosted fonts;
+ * - no cookies, no advertising; self-hosted fonts;
+ * - cookieless visitor statistics (Cloudflare Web Analytics, from 3 December 2026; allowed in
+ *   the CSP in public/_headers);
  * - the light/dark choice stays in the visitor's browser (localStorage).
  * Keep it true: a new form, analytics tool or embed means an update here.
  *
@@ -29,7 +31,7 @@ export const privacy = {
     description: 'How Scintillart handles your personal data on scintillart.com.',
   },
   title: 'Privacy policy',
-  updated: 'Last updated 19 November 2026',
+  updated: 'Last updated 3 December 2026',
   intro: 'We collect as little personal data as we can, use it only to stay in touch with you, and never sell it.',
   contactEmail: 'hello@scintillart.com',
 
@@ -48,6 +50,7 @@ export const privacy = {
         'When you register your interest in a retreat: your name, email address and phone number, and anything else you choose to tell us, such as a room preference or a message.',
         'When you email us: your message and email address.',
         'When you visit the site: basic technical data, such as your IP address, which our hosting provider needs to show you the site and keep it secure.',
+        'How the site is used, as anonymous statistics: which pages are visited, which site you came from, and your country and type of device. They are collected without cookies and are not used to identify you.',
       ],
     },
     {
@@ -68,14 +71,14 @@ export const privacy = {
       id: 'sharing',
       heading: 'Who we share it with',
       paragraphs: [
-        'Only the trusted service providers that run the site and our email (hosting, email delivery and our inbox), and only so they can provide those services. Some of them may process data outside the EU; when they do, it is protected by the safeguards the law requires.',
+        'Only the trusted service providers that run the site and our email (hosting, visitor statistics, email delivery and our inbox), and only so they can provide those services. Some of them may process data outside the EU; when they do, it is protected by the safeguards the law requires.',
       ],
     },
     {
       id: 'cookies',
       heading: 'Cookies',
       paragraphs: [
-        'We use no cookies and no tracking or advertising tools. If you choose the light or dark look of the site, that choice is saved in your own browser and never sent to us.',
+        'We use no cookies and no advertising tools. Our visitor statistics work without cookies and without identifying you. If you choose the light or dark look of the site, that choice is saved in your own browser and never sent to us.',
       ],
     },
     {
