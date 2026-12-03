@@ -7,6 +7,7 @@ import ArtistsPage from './pages/ArtistsPage'
 import ProposalBooklet from './pages/ProposalBooklet'
 import { chapeus } from './content/chapeus'
 import { valverde } from './content/valverde'
+import { maxmara } from './content/maxmara'
 import EntryPage from './pages/EntryPage'
 import NotFound from './pages/NotFound'
 import PrivacyPage from './pages/PrivacyPage'
@@ -21,7 +22,7 @@ import VenuePage from './pages/VenuePage'
 const BRAND_V2 = ['/thespark', '/thespark-artists', '/privacy', '/booking-terms']
 
 /** Pages that keep the normal system cursor (Philine, December 2026). */
-const PLAIN_CURSOR = ['/collaboration-proposal-chapeuslisboetas', '/collaboration-proposal-valverdelisboa']
+const PLAIN_CURSOR = ['/collaboration-proposal-chapeuslisboetas', '/collaboration-proposal-valverdelisboa', '/collaboration-proposal-maxmara']
 
 /**
  * After an in-app navigation: start at the top of the new page and move focus to
@@ -76,6 +77,7 @@ export default function App() {
         {/* Client proposals (booklets, link only): content in src/content/<client>.ts. */}
         <Route path="/collaboration-proposal-chapeuslisboetas" element={<ProposalBooklet key="chapeus" p={chapeus} />} />
         <Route path="/collaboration-proposal-valverdelisboa" element={<ProposalBooklet key="valverde" p={valverde} />} />
+        <Route path="/collaboration-proposal-maxmara" element={<ProposalBooklet key="maxmara" p={maxmara} />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
