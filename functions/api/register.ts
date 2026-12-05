@@ -41,6 +41,36 @@ const json = (body: unknown, status = 200) =>
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   })
 
+/** Answers worth one more try: the mail service was busy or briefly unavailable. */
+const RETRY_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504])
+const RETRY_PAUSE_MS = 800
+
+/**
+ * Sends one email through Resend. If the first attempt fails for a passing reason (busy,
+ * briefly down, network), it waits a moment and tries once more (Igor, 5 December 2026: a
+ * one-off failure had shown a visitor the error). Both attempts carry the same Idempotency-Key,
+ * so Resend never sends the email twice, even when the first attempt did go through.
+ */
+async function sendMail(apiKey: string, payload: Record<string, unknown>, idempotencyKey: string): Promise<Response | null> {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${apiKey}`,
+        'content-type': 'application/json',
+        'idempotency-key': idempotencyKey,
+      },
+      body: JSON.stringify(payload),
+    }).catch(() => null)
+    if (res?.ok) return res
+    const passing = !res || RETRY_STATUSES.has(res.status)
+    if (attempt === 2 || !passing) return res
+    console.log(`register: mail service answered ${res?.status ?? 'network error'}, trying once more`)
+    await new Promise((resolve) => setTimeout(resolve, RETRY_PAUSE_MS))
+  }
+  return null
+}
+
 export async function onRequestPost({ request, env }: Context): Promise<Response> {
   // Same-origin requests only (the form on scintillart.com).
   const origin = request.headers.get('origin')
@@ -72,32 +102,34 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
     return json({ ok: false, reason: 'sending-disabled', missing }, 503)
   }
 
+  // One id per registration: both emails, and any retry of them, are sent at most once.
+  const id = crypto.randomUUID()
+
   const { subject, text } = formatRegistrationEmail(result.data)
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
+  const res = await sendMail(
+    env.RESEND_API_KEY,
+    {
       from: env.MAIL_FROM,
       to: [env.MAIL_TO || DEFAULT_TO],
       // Replying in the inbox goes straight to the visitor.
       reply_to: result.data.email,
       subject,
       text,
-    }),
-  })
+    },
+    `register-${id}`,
+  )
 
-  if (!res.ok) {
-    console.log(`register: mail service answered ${res.status}`)
+  if (!res?.ok) {
+    console.log(`register: mail service answered ${res?.status ?? 'network error'}`)
     return json({ ok: false, reason: 'send-failed' }, 502)
   }
 
   // Confirmation to the visitor. Their registration has already reached the inbox, so a
   // failure here is logged but does not turn the visitor's success into an error.
   const confirmation = formatConfirmationEmail(result.data)
-  const confirm = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({
+  const confirm = await sendMail(
+    env.RESEND_API_KEY,
+    {
       from: env.MAIL_FROM,
       to: [result.data.email],
       // Replies to the confirmation reach the Scintillart inbox.
@@ -105,8 +137,9 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
       subject: confirmation.subject,
       text: confirmation.text,
       html: confirmation.html,
-    }),
-  }).catch(() => null)
+    },
+    `confirm-${id}`,
+  )
   if (!confirm?.ok) console.log(`register: confirmation answered ${confirm?.status ?? 'network error'}`)
 
   return json({ ok: true })
