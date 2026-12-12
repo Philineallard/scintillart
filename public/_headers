@@ -65,3 +65,8 @@
 # reachable by link, out of search results.
 /philine.portfolio/*
   X-Robots-Tag: noindex, nofollow
+
+# Maria Vermard's selected works (static page in public/maria-vermard/, not part of the app):
+# reachable by link, out of search results.
+/maria-vermard/*
+  X-Robots-Tag: noindex, nofollow

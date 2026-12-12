@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Vermard, selected works, presented by Scintillart</title>
+<meta name="description" content="Paintings and sculpted reliefs by Maria Vermard, presented by Scintillart.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="fonts/PlayfairDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+
+@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Regular.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Playfair Display';src:url(fonts/PlayfairDisplay-Italic.woff2) format('woff2');font-weight:400;font-style:italic}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.woff2) format('woff2');font-weight:600}
+@page{size:297mm 210mm;margin:0}
+:root{--white:#F9F8F5;--ivory:#F5F1E9;--carbon:#24211F;--parchment:#E5DDD0;--grey:#6B625B;--oxide:#9C4F35;--brass:#B59661}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--white);color:var(--carbon);font-family:Poppins,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;display:flex;background:var(--white)}
+.page:last-child{page-break-after:auto;break-after:auto}
+.half{width:148.5mm;height:210mm;flex:none}
+.photo{display:block;object-fit:cover}
+.paper{background:var(--parchment)}
+.text{padding:20mm 18mm;display:flex;flex-direction:column;justify-content:center;gap:5.5mm}
+.eyebrow{margin:0;font-size:7.5pt;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--grey)}
+h1,h2,h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:400;color:var(--carbon)}
+h1{font-size:34pt;line-height:1.08}
+h2{font-size:26pt;line-height:1.12}
+.sub{margin:0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:12.5pt;color:var(--oxide)}
+p.body{margin:0;font-size:9.3pt;line-height:1.72;color:var(--carbon)}
+p.body em{font-family:'Playfair Display',Georgia,serif;font-size:10pt}
+.rule{width:12mm;height:1px;background:var(--brass)}
+.specs{margin:1mm 0 0;padding-top:4mm;border-top:1px solid var(--brass);display:grid;grid-template-columns:24mm 1fr;gap:2.2mm 5mm;font-size:8.3pt;line-height:1.5}
+.specs dt{font-weight:600;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);padding-top:.5mm}
+.specs dd{margin:0}
+.specs dd em{font-family:'Playfair Display',Georgia,serif;font-size:9pt}
+.folio{position:absolute;bottom:9mm;font-size:6.8pt;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.folio.r{right:14mm}.folio.l{left:14mm}
+/* cover */
+.cover{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;padding:22mm 18mm}
+.mark{width:70mm;height:auto}
+.slogan{margin:3mm 0 0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:11pt;color:var(--grey)}
+/* details */
+.details{padding:16mm 16mm 18mm;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr;gap:5mm;width:100%}
+.details header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3mm;border-bottom:1px solid var(--brass)}
+.details header h3{font-size:16pt}
+.details figure{margin:0;position:relative;min-height:0}
+.details img{width:100%;height:100%;object-fit:cover;display:block}
+.details figcaption{position:absolute;left:0;bottom:-4.2mm;font-size:6.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+/* wide */
+.wide img{width:297mm;height:210mm}
+.closing{align-items:center;text-align:center}
+
+.tbc{color:var(--oxide);font-style:italic;font-family:'Playfair Display',Georgia,serif;font-size:9pt}
+.details{grid-template-rows:auto 1fr}
+.details.two{grid-template-rows:auto 1fr 1fr}
+.whole{flex-direction:column;align-items:center;justify-content:center;gap:6mm;padding:14mm 16mm 16mm}
+.whole img{display:block;max-width:100%;height:160mm;width:auto;object-fit:contain}
+
+/* web booklet: one A4 landscape page at a time, scaled to fit; phones scroll through all pages */
+html,body{background:#ebe7e1}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 20px 24px;gap:18px;-webkit-user-select:none;user-select:none}
+.top{width:100%;max-width:1123px;display:flex;justify-content:space-between;align-items:center}
+.top img{height:22px;width:auto}
+.top a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);text-decoration:none;border-bottom:1px solid var(--brass);padding-bottom:2px}
+.stage{width:100%;max-width:1123px;position:relative}
+.slot{position:relative;width:100%;aspect-ratio:297/210;overflow:hidden;display:none;background:var(--white)}
+.slot.on{display:block}
+.slot>.page{position:absolute;left:0;top:0;transform-origin:0 0}
+.nav{display:flex;align-items:center;gap:18px}
+.nav button{font:inherit;background:none;border:1px solid var(--carbon);color:var(--carbon);width:40px;height:40px;cursor:pointer}
+.nav button:disabled{opacity:.25;cursor:default}
+.count{font-size:11px;letter-spacing:.2em;color:var(--grey);min-width:70px;text-align:center}
+img{-webkit-user-drag:none}
+@media (max-width:760px){
+ body{padding:16px 0}
+ .top{padding:0 16px}
+ .slot{display:block;margin-bottom:14px;aspect-ratio:auto;overflow:visible}
+ .slot>.page{position:static;transform:none!important;width:100%;height:auto;flex-direction:column}
+ .half{width:100%!important;height:auto!important}
+ img.photo.half{aspect-ratio:148.5/210}
+ div.half:has(>img){padding:28px 22px!important}
+ div.half>img{width:100%!important;height:auto!important}
+ div.half:has(>figure){padding:28px 16px!important;gap:12px!important}
+ div.half>figure{flex:1}
+ div.half>figure img{width:100%!important;height:auto!important;aspect-ratio:64/150}
+ .text{padding:34px 24px}
+ .cover{padding:48px 24px;gap:28px}
+ .details{display:grid;grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important;padding:28px 16px 40px;gap:24px 10px}
+ .details figure{aspect-ratio:3/4}
+ .whole{padding:28px 16px 48px}
+ .whole img{width:100%!important;height:auto!important}
+ .folio{display:none}
+ .nav{display:none}
+}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><img src="scintillart-wordmark-dark.svg" alt="Scintillart"><a href="mailto:hello@scintillart.com">hello@scintillart.com</a></header>
+<main class="stage" id="stage">
+<div class="slot" aria-label="Page 1 of 20"><section class="page">
+ <img loading="lazy" draggable="false" class="photo half" src="img/n_cbd7d05f.webp" alt="" style="object-position:50% 35%">
+ <div class="half paper cover">
+  <p class="eyebrow">Selected works</p>
+  <div><img loading="lazy" draggable="false" class="mark" src="scintillart-wordmark-dark.svg" alt="Scintillart"><p class="slogan">Where a spark becomes art.</p></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:5mm">
+   <div class="rule"></div>
+   <h1>Maria Vermard</h1>
+   <p class="sub">Paintings and sculpted reliefs</p>
+  </div>
+  <p class="eyebrow">Curated by Scintillart</p>
+ </div>
+</section></div>
+<div class="slot" aria-label="Page 2 of 20"><section class="page">
+ <div class="half text">
+  <p class="eyebrow">The collection</p>
+  <h2>Faces, suns and quiet symbols</h2>
+  <p class="body">Eight works by Maria Vermard, from small framed paintings to large reliefs built up in clay, mirror, lace and paint. Crowned women, radiant suns, angels and serpents return again and again: an imagery of protection, warmth and transformation, made to be lived with.</p>
+  <dl class="specs" style="grid-template-columns:9mm 1fr"><dt>I</dt><dd><em>72 Angels for Noah</em>, 41 × 61 cm</dd><dt>II</dt><dd><em>Le miroir magique</em>, 54 × 79 cm</dd><dt>III</dt><dd><em>La petite princesse</em>, 54 × 79 cm</dd><dt>IV</dt><dd><em>Vestale</em>, 36 × 30 cm</dd><dt>V</dt><dd><em>La fée verte</em>, 27 × 67 cm</dd><dt>VI</dt><dd><em>Mère Terre</em>, 61 × 26 cm</dd><dt>VII</dt><dd><em>La fée verte n°2</em>, 38 × 52 cm</dd><dt>VIII</dt><dd><em>5 Éléments</em>, 53 × 79 cm</dd></dl>
+ </div>
+ <img loading="lazy" draggable="false" class="photo half" src="img/n_cb3fb1f9.webp" alt="" style="object-position:50% 40%">
+</section></div>
+<div class="slot" aria-label="Page 3 of 20"><section class="page"><div class="half paper" style="display:flex;gap:6mm;align-items:center;justify-content:center;padding:0 9mm">
+  <figure style="margin:0"><img loading="lazy" draggable="false" src="img/maria1983.webp" alt="Maria Vermard painting, 1983" style="width:64mm;height:150mm;object-fit:cover;display:block"><figcaption class="eyebrow" style="margin-top:3mm">Maria in 1983</figcaption></figure>
+  <figure style="margin:0"><img loading="lazy" draggable="false" src="img/maria2026.webp" alt="Maria Vermard, 2026" style="width:64mm;height:150mm;object-fit:cover;display:block"><figcaption class="eyebrow" style="margin-top:3mm">Maria in 2026</figcaption></figure>
+ </div><div class="half paper text">
+  <p class="eyebrow">About the artist</p>
+  <h2>Maria Vermard</h2>
+  <p class="body">Maria Vermard never trained as an artist. She began to paint out of an inner need, and for a long time she painted only for herself, as a private, healing practice that carried her through a painful time with her parents. Showing her work did not come easily.</p>
+  <p class="body">That changed when someone saw a painting she had made for one of her children. From 1983 she began to receive commissions, and over the years she exhibited widely, sold her work at exhibitions and markets and led workshops of her own, on a path that was often a struggle.</p>
+  <p class="body">For fifteen years she also worked with children facing difficulties, painting and modelling clay with them, convinced of how much making things can give a child.</p>
+  <p class="body">She works in clay, acrylic and natural elements, has explored many techniques, and loves colour and the messages she weaves into her pieces. Today, at 73, she continues to make smaller creations. Every work in this collection was made from feeling.</p>
+ </div></section></div>
+<div class="slot" aria-label="Page 4 of 20"><section class="page"><img loading="lazy" draggable="false" class="photo half" src="img/n_angels_r.webp" alt="" style="object-position:50% 50%"><div class="half paper text">
+  <p class="eyebrow">I</p>
+  <h2>72 Angels for Noah</h2>
+  <p class="body">A blue-faced woman, crowned by a coral halo, watches over a crowd of small figures that rise and drift around her like angels. The surface is dense with drawing: outlined bodies, wings and faces layered over washes of turquoise, coral and ochre, so that the longer you look, the more figures appear.</p><p class="body">Held in a slim gold frame, it reads like a vision or a dream: one quiet presence, surrounded by many.</p>
+  <dl class="specs"><dt>Artist</dt><dd>Maria Vermard</dd><dt>Title</dt><dd><em>72 Angels for Noah</em></dd><dt>Year</dt><dd>2000</dd><dt>Medium</dt><dd>Acrylic and watercolour</dd><dt>Dimensions</dt><dd>41 × 61 cm</dd><dt>Price</dt><dd>On request</dd></dl>
+ </div></section></div>
+<div class="slot" aria-label="Page 5 of 20"><section class="page">
+ <div class="details" style="grid-template-columns:repeat(4,1fr);grid-template-rows:auto 1fr">
+  <header><h3>72 Angels for Noah</h3><p class="eyebrow">Details</p></header>
+  <figure><img loading="lazy" draggable="false" src="img/m46.webp" alt=""><figcaption>Gathering figures</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_c0323fe4.webp" alt=""><figcaption>Nemo est</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_de8f8a55.webp" alt=""><figcaption>Angels in flight</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_56b594ec.webp" alt=""><figcaption>Wings and faces</figcaption></figure>
+ </div>
+ <span class="folio r">I · 72 Angels for Noah</span>
+</section></div>
+<div class="slot" aria-label="Page 6 of 20"><section class="page"><div class="half paper text">
+  <p class="eyebrow">II</p>
+  <h2>Le miroir magique</h2>
+  <p class="body">A golden goddess stands at the centre of a shattered, glittering field. Fragments of mirror, set between raised and painted relief lines, catch the light and the viewer’s own reflection, so the work changes with the room around it.</p><p class="body">Red and golden flames rise at her feet, a sun burns beside her and a bird turns towards her: a figure of warmth and transformation, held in a gilded frame.</p>
+  <dl class="specs"><dt>Artist</dt><dd>Maria Vermard</dd><dt>Title</dt><dd><em>Le miroir magique</em></dd><dt>Year</dt><dd>1999</dd><dt>Medium</dt><dd>Mirrors, clay and acrylic</dd><dt>Dimensions</dt><dd>54 × 79 cm</dd><dt>Price</dt><dd>On request</dd></dl>
+ </div><img loading="lazy" draggable="false" class="photo half" src="img/n_miroir_r.webp" alt="" style="object-position:50% 50%"></section></div>
+<div class="slot" aria-label="Page 7 of 20"><section class="page">
+ <div class="details" style="grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr">
+  <header><h3>Le miroir magique</h3><p class="eyebrow">Details</p></header>
+  <figure><img loading="lazy" draggable="false" src="img/n_84379332.webp" alt=""><figcaption>The goddess</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_9e0c5cd8.webp" alt=""><figcaption>The sun</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_51390e28.webp" alt=""><figcaption>The bird</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_065eeab0.webp" alt=""><figcaption>Flames and mirror</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_223578e9.webp" alt=""><figcaption>Spirals</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_429aa73d.webp" alt=""><figcaption>Mirror and relief</figcaption></figure>
+ </div>
+ <span class="folio r">II · Le miroir magique</span>
+</section></div>
+<div class="slot" aria-label="Page 8 of 20"><section class="page"><img loading="lazy" draggable="false" class="photo half" src="img/n_princess_r.webp" alt="" style="object-position:50% 50%"><div class="half paper text">
+  <p class="eyebrow">III</p>
+  <h2>La petite princesse</h2>
+  <p class="body">A serene young face with almond eyes looks straight out from a frame of sculpted ornament. Her hair flows in raised, swirling relief; a jewelled crown in coral and gold rests above her, and a collar of beads and petal forms gathers below, all set against deep teal and warm copper.</p><p class="body">Along the lower edge, in the artist’s hand: <em>la petite Princesse</em>.</p>
+  <dl class="specs"><dt>Artist</dt><dd>Maria Vermard</dd><dt>Title</dt><dd><em>La petite princesse</em></dd><dt>Year</dt><dd>2012</dd><dt>Medium</dt><dd>Acrylic and clay</dd><dt>Dimensions</dt><dd>54 × 79 cm</dd><dt>Price</dt><dd>On request</dd></dl>
+ </div></section></div>
+<div class="slot" aria-label="Page 9 of 20"><section class="page">
+ <div class="details" style="grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr">
+  <header><h3>La petite princesse</h3><p class="eyebrow">Details</p></header>
+  <figure><img loading="lazy" draggable="false" src="img/n_8d245ae6.webp" alt=""><figcaption>The face</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_52550c8a.webp" alt=""><figcaption>The gaze</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_04d3fa7c.webp" alt=""><figcaption>The crown</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_61b39363.webp" alt=""><figcaption>The collar</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_268a26e9.webp" alt=""><figcaption>Beads and gold</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/m59.webp" alt=""><figcaption>The inscription</figcaption></figure>
+ </div>
+ <span class="folio r">III · La petite princesse</span>
+</section></div>
+<div class="slot" aria-label="Page 10 of 20"><section class="page"><div class="half paper text">
+  <p class="eyebrow">IV</p>
+  <h2>Vestale</h2>
+  <p class="body">A small, luminous drawing in a carved gold frame. A crowned woman stands at the centre of a radiant sun, lotus flowers rising from her crown and her hair falling in patterned waves.</p><p class="body">Bands of turquoise, violet and saffron surround her like a woven textile, giving the piece the quiet presence of an icon.</p>
+  <dl class="specs"><dt>Artist</dt><dd>Maria Vermard</dd><dt>Title</dt><dd><em>Vestale</em></dd><dt>Year</dt><dd>1990</dd><dt>Medium</dt><dd>Felt-tip pens and pencil</dd><dt>Dimensions</dt><dd>36 × 30 cm</dd><dt>Price</dt><dd>On request</dd></dl>
+ </div><img loading="lazy" draggable="false" class="photo half" src="img/n_5c1009df.webp" alt="" style="object-position:50% 50%"></section></div>
+<div class="slot" aria-label="Page 11 of 20"><section class="page paper whole">
+ <img loading="lazy" draggable="false" src="img/n_vestale_r.webp" alt="Vestale, the whole work in its frame" style="height:162mm">
+ <div style="display:flex;align-items:baseline;gap:6mm"><h3 style="font-size:14pt;font-style:italic">Vestale</h3><p class="eyebrow">Maria Vermard · 36 × 30 cm</p></div>
+ <span class="folio r">IV · Vestale</span>
+</section></div>
+<div class="slot" aria-label="Page 12 of 20"><section class="page"><div class="half" style="background:var(--parchment);display:flex;align-items:center;justify-content:center;padding:12mm 0"><img loading="lazy" draggable="false" src="img/n_fee_r.webp" alt="La fée verte, the whole work" style="height:100%;width:auto;display:block"></div><div class="half paper text">
+  <p class="eyebrow">V</p>
+  <h2>La fée verte</h2>
+  <p class="body">A tall, narrow panel in deep green, built up in sculpted relief. A crowned figure stands beneath a golden sun disc, ribbons and lace falling from her shoulders, a patterned spiral at her heart and long golden legs reaching down to the ground.</p><p class="body">Shells, beads and textured clay give the surface the feeling of a ceremonial offering.</p>
+  <dl class="specs"><dt>Artist</dt><dd>Maria Vermard</dd><dt>Title</dt><dd><em>La fée verte</em></dd><dt>Year</dt><dd>2010</dd><dt>Medium</dt><dd>Acrylic, clay and seeds</dd><dt>Dimensions</dt><dd>27 × 67 cm</dd><dt>Price</dt><dd>On request</dd></dl>
+ </div></section></div>
+<div class="slot" aria-label="Page 13 of 20"><section class="page">
+ <div class="details" style="grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr">
+  <header><h3>La fée verte</h3><p class="eyebrow">Details</p></header>
+  <figure><img loading="lazy" draggable="false" src="img/n_9c496ccd.webp" alt=""><figcaption>The face</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_9ba1d360.webp" alt=""><figcaption>The sun disc</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_ba43a6cc.webp" alt=""><figcaption>The heart and the eye</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_1ee996f4.webp" alt=""><figcaption>Crown and ribbons</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/m16.webp" alt=""><figcaption>Lace and gold</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/m18.webp" alt=""><figcaption>Shells and beads</figcaption></figure>
+ </div>
+ <span class="folio r">V · La fée verte</span>
+</section></div>
+<div class="slot" aria-label="Page 14 of 20"><section class="page"><div class="half paper text">
+  <p class="eyebrow">VI</p>
+  <h2>Mère Terre</h2>
+  <p class="body">A tall relief in which a serene face surfaces among a tide of leaves, seed pods and shells. Every element is raised and textured, in copper, verdigris green and earth tones, so the piece reads differently with each change of light.</p><p class="body">It feels like a frieze unearthed from a garden: grounded, abundant and quietly alive.</p>
+  <dl class="specs"><dt>Artist</dt><dd>Maria Vermard</dd><dt>Title</dt><dd><em>Mère Terre</em></dd><dt>Year</dt><dd>Undated</dd><dt>Medium</dt><dd>Acrylic, clay and seeds on wood</dd><dt>Dimensions</dt><dd>61 × 26 cm</dd><dt>Price</dt><dd>On request</dd></dl>
+ </div><div class="half" style="background:var(--parchment);display:flex;align-items:center;justify-content:center;padding:12mm 0"><img loading="lazy" draggable="false" src="img/n_earth_r.webp" alt="Mère Terre, the whole work" style="height:100%;width:auto;display:block"></div></section></div>
+<div class="slot" aria-label="Page 15 of 20"><section class="page">
+ <div class="details" style="grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr">
+  <header><h3>Mère Terre</h3><p class="eyebrow">Details</p></header>
+  <figure><img loading="lazy" draggable="false" src="img/n_4288e4b0.webp" alt=""><figcaption>A face among the leaves</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_3b621311.webp" alt=""><figcaption>Ma Terre</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_8580aad5.webp" alt=""><figcaption>Leaves in relief</figcaption></figure>
+ </div>
+ <span class="folio r">VI · Mère Terre</span>
+</section></div>
+<div class="slot" aria-label="Page 16 of 20"><section class="page"><div class="half" style="background:var(--parchment);display:flex;align-items:center;justify-content:center;padding:0 12mm"><img loading="lazy" draggable="false" src="img/n_fee2_r.webp" alt="La fée verte n°2, the whole work" style="width:100%;height:auto;display:block"></div><div class="half paper text">
+  <p class="eyebrow">VII</p>
+  <h2>La fée verte n°2</h2>
+  <p class="body">A green and copper relief in which a calm female face emerges from a lush, encrusted surface. Below her rests a heart; around her, leaves, discs, shells, stars and small sculpted medallions spread across the panel like a garden in bloom.</p>
+  <dl class="specs"><dt>Artist</dt><dd>Maria Vermard</dd><dt>Title</dt><dd><em>La fée verte n°2</em></dd><dt>Year</dt><dd>2010</dd><dt>Medium</dt><dd>Acrylic, clay, shells and natural elements on wood</dd><dt>Dimensions</dt><dd>38 × 52 cm</dd><dt>Price</dt><dd>On request</dd></dl>
+ </div></section></div>
+<div class="slot" aria-label="Page 17 of 20"><section class="page">
+ <div class="details" style="grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr">
+  <header><h3>La fée verte n°2</h3><p class="eyebrow">Details</p></header>
+  <figure><img loading="lazy" draggable="false" src="img/n_e1a8e80c.webp" alt=""><figcaption>The face</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_802f2290.webp" alt=""><figcaption>Green forms</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_368491ae.webp" alt=""><figcaption>Leaves and stars</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_e886b970.webp" alt=""><figcaption>Medallions</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_d0b0b95b.webp" alt=""><figcaption>Flowers and discs</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/m28.webp" alt=""><figcaption>The heart</figcaption></figure>
+ </div>
+ <span class="folio r">VII · La fée verte n°2</span>
+</section></div>
+<div class="slot" aria-label="Page 18 of 20"><section class="page"><div class="half paper text">
+  <p class="eyebrow">VIII</p>
+  <h2>5 Éléments</h2>
+  <p class="body">A golden relief of quiet symbols. A radiant sun crowns a triangle, a spiral turns within a circle at the centre, and two serpents entwine around a staff near the base, surrounded by flowers, leaves and rays.</p><p class="body">Drawn in raised, gilded lines on a warm ground, it has the stillness of an altarpiece.</p>
+  <dl class="specs"><dt>Artist</dt><dd>Maria Vermard</dd><dt>Title</dt><dd><em>5 Éléments</em></dd><dt>Year</dt><dd>1999</dd><dt>Medium</dt><dd>Acrylic and clay on canvas, with gold paint</dd><dt>Dimensions</dt><dd>53 × 79 cm</dd><dt>Price</dt><dd>On request</dd></dl>
+ </div><img loading="lazy" draggable="false" class="photo half" src="img/n_5el_r.webp" alt="" style="object-position:50% 50%"></section></div>
+<div class="slot" aria-label="Page 19 of 20"><section class="page">
+ <div class="details" style="grid-template-columns:repeat(5,1fr);grid-template-rows:auto 1fr">
+  <header><h3>5 Éléments</h3><p class="eyebrow">Details</p></header>
+  <figure><img loading="lazy" draggable="false" src="img/n_03dfd895.webp" alt=""><figcaption>Sun and spiral</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_a23015f2.webp" alt=""><figcaption>A flower</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_3259f89f.webp" alt=""><figcaption>The serpents</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_104cb775.webp" alt=""><figcaption>The spiral</figcaption></figure><figure><img loading="lazy" draggable="false" src="img/n_a08b5d74.webp" alt=""><figcaption>Leaves and stem</figcaption></figure>
+ </div>
+ <span class="folio r">VIII · 5 Éléments</span>
+</section></div>
+<div class="slot" aria-label="Page 20 of 20"><section class="page">
+ <img loading="lazy" draggable="false" class="photo half" src="img/n_5cc33376.webp" alt="" style="object-position:50% 50%">
+ <div class="half paper text closing" style="gap:9mm">
+  <p class="eyebrow">Curated presentation</p>
+  <h2>Works to live with</h2>
+  <p class="body" style="max-width:100mm">All works are original pieces by Maria Vermard. For availability, prices and viewings, please get in touch.</p>
+  <div class="rule"></div>
+  <img loading="lazy" draggable="false" class="mark" src="scintillart-wordmark-dark.svg" alt="Scintillart" style="width:52mm">
+  <p class="slogan" style="margin:0">Where a spark becomes art.</p>
+  <p class="eyebrow" style="letter-spacing:.14em">hello@scintillart.com</p>
+ </div>
+</section></div>
+</main>
+<nav class="nav" aria-label="Pages"><button type="button" id="prev" aria-label="Previous page">&#8592;</button><span class="count" id="count"></span><button type="button" id="next" aria-label="Next page">&#8594;</button></nav>
+<script src="app.js"></script>
+</body>
+</html>
