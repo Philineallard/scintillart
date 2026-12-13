@@ -11,9 +11,10 @@ function go(i){
 }
 function fit(){
   const mobile=innerWidth<=760;
-  const w=mobile?$('stage').clientWidth:Math.min($('stage').clientWidth,(innerHeight-130)*297/210);
+  const w=mobile?$('stage').clientWidth:Math.min(document.body.clientWidth-40,1123,(innerHeight-150)*297/210);
   $('stage').style.maxWidth=mobile?'':w+'px';
-  slots.forEach(s=>{const p=s.firstElementChild;p.style.transform='scale('+(s.clientWidth||w)/p.offsetWidth+')';});
+  const PW=1122.52;/* 297mm at 96dpi: the page's own width, known even while a page is hidden */
+  slots.forEach(s=>{s.firstElementChild.style.transform=mobile?'':'scale('+w/PW+')';});
 }
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);
 document.addEventListener('keydown',e=>{if(innerWidth<=760)return;if(e.key==='ArrowLeft')go(page-1);if(e.key==='ArrowRight')go(page+1);
